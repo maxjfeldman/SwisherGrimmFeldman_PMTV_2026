@@ -1,0 +1,21 @@
+﻿Taxon,Accession,Plant_cnt,Tuber,Lesion,Galling,Sss_cnt,Sss_pct,PMTV_cnt,PMTV_cnt,Source,Packet1,Packet2,Screen
+Solanum brevicaule,205407,8,yes,yes,few,8,100,8,100,original,,,4
+Solanum brevicaule,233692,7,one,few,No,6,85.71428571,5,71.42857143,original,,,4
+Solanum brevicaule,458342,14,no,yes,minor,14,100,9,64.28571429,original,,,4
+Solanum brevicaule,473069,12,few,yes,yes,10,83.33333333,11,91.66666667,new,2024 GERM 100,2020 GERM 66,4
+Solanum boliviense,473200,5,no,yes,no,3,60,5,100,original,,,4
+Solanum berthaultii,473242,6,yes,few,No,4,66.66666667,4,66.66666667,new,2021 GERM 90,2016 GERM 98,4
+Solanum dolichocremastrum,498236,16,no,yes,yes,15,93.75,15,93.75,original,,,4
+Solanum multiinterruptum,498266,4,no,No,No,4,100,4,100,new,2024 GERM 56,2020 GERM 42,4
+Solanum medians,210045,5,No,yes,No,3,60,5,100,original,,,4
+Solanum boliviense,265861,15,few,yes,some,15,100,14,93.33333333,original,,,4
+Solanum candolleanum,365321,2,no,No,few,2,100,1,50,new,2021 GERM 84,2016 GERM 80,4
+Solanum acaule,175395,3,No,No,yes,3,100,3,100,original,,,4
+Solanum acaule,208873,20,No,yes,few,18,90,15,75,original,,,4
+Solanum boliviense,210034,10,no,very few,no,10,100,9,90,original,,,4
+Solanum brevicaule,275143,18,yes,yes,few,18,100,18,100,original,,,4
+Solanum berthaultii,473334,7,Few,yes,yes,7,100,7,100,new,2021 GERM 92,2016 GERM 74,4
+Solanum berthaultii,473218,18,yes,yes,some,17,94.44444444,18,100,new,2021 GERM 98,2016 GERM 90,4
+Solanum chacoense,195183,11,yes,Yes,some,10,90.90909091,10,90.90909091,original,,,4
+Solanum vernei,230468,7,no,very few,No,6,85.71428571,4,57.14285714,original,,,4
+Solanum verrucosum,545747,2,one,few,yes,2,100,2,100,original,,,4
