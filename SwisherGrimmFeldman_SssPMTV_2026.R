@@ -38,6 +38,8 @@ length(unique(acc))
 pmtvBL<-read.csv("BreedingLineData_2026-08-27.csv")
 pmtvBL$Tuber<-gsub(" \\(.*", "", pmtvBL$Tuber)
 
+## Read in data from S. Table 1 from Kylie
+TableS1<-read.csv("TableS1.csv")
 
 #####################################################
 ## Lets do some data reformatting to get ready for plotting in R
@@ -269,6 +271,95 @@ EBN2.LesionScore.letter_table <- cldList(P.adj ~ Comparison,
 
 print(EBN2.LesionScore.letter_table)
 ## No significant pairwise differences after mutliple hypothesis testing correction
+
+
+#####################################################
+## Lets now analyze the same data from Table S1
+#####################################################
+
+TableS1[TableS1$Lesion == "n.d.", "Lesion"]<-c(NA)
+TableS1[TableS1$Galls == "n.d.", "Galls"]<-c(NA)
+TableS1[TableS1$Tubers == "n.d.", "Tubers"]<-c(NA)
+TableS1[TableS1$Sss == "n.d.", "Sss"]<-c(NA)
+TableS1[TableS1$PMTV == "n.d.", "PMTV"]<-c(NA)
+
+
+TableS1$Lesion<-gsub(" \\(.*", "", TableS1$Lesion)
+TableS1$Galls<-gsub(" \\(.*", "", TableS1$Galls)
+TableS1$Tubers<-gsub(" \\(.*", "", TableS1$Tubers)
+TableS1$Sss<-gsub(" \\(.*", "", TableS1$Sss)
+TableS1$PMTV<-gsub(" \\(.*", "", TableS1$PMTV)
+
+TableS1<-merge(pmtv1[,c(1,2,12)], TableS1, by="Accession")
+TableS1$Lesion_pct<-as.numeric(TableS1$Lesion)/TableS1$Plant_cnt
+TableS1$Gall_pct<-as.numeric(TableS1$Galls)/TableS1$Plant_cnt
+
+TableS1_5plus<-TableS1[TableS1$Plant_cnt >= 5,]
+
+## Start with lesion
+kruskal.test(Lesion_pct ~ EBN, data=TableS1_5plus[TableS1_5plus$EBN %in% c(1,2),])
+dim(TableS1_5plus[TableS1_5plus$EBN %in% c(1,2) & !is.na(TableS1_5plus$Lesion_pct),])
+## Significant
+
+mean(TableS1_EBN2$Lesion_pct, na.rm=T)
+mean(TableS1_EBN1$Lesion_pct, na.rm=T)
+
+
+TableS1_EBN1<-TableS1_5plus[TableS1_5plus$EBN == 1,]
+kruskal.test(Lesion_pct ~ Taxon, data=TableS1_EBN1)
+dim(TableS1_EBN1[!is.na(TableS1_EBN1$Lesion),])
+## Not significant
+
+TableS1_EBN2<-TableS1_5plus[TableS1_5plus$EBN == 2,]
+kruskal.test(Lesion_pct ~ Taxon, data=TableS1_EBN2)
+dim(TableS1_EBN2[!is.na(TableS1_EBN2$Lesion),])
+## Significant
+
+## Evaluate taxa
+EBN2.Lesion_pct.model <- glm(TableS1_EBN2$Lesion_pct ~ Taxon, data = TableS1_EBN2, family = quasibinomial, weights=Plant_cnt)
+anova(EBN2.Lesion_pct.model, test = "Chisq") # This acts as your ANOVA equivalent
+emm_Lesion_pct.EBN2 <- emmeans(EBN2.Lesion_pct.model, ~ Taxon)
+pairs(emm_Lesion_pct.EBN2 , adjust ="tukey") 
+
+emm_Lesion_pct.EBN2.cld<-cld(emm_Lesion_pct.EBN2 , adjust="tukey", p.adjust = "tukey", Letters=letters, decreasing=TRUE, level=0.05)
+emm_Lesion_pct.EBN2.cld
+
+## Now do galls
+kruskal.test(Gall_pct ~ EBN, data=TableS1_5plus[TableS1_5plus$EBN %in% c(1,2),])
+dim(TableS1_5plus[TableS1_5plus$EBN %in% c(1,2) & !is.na(TableS1_5plus$Gall_pct),])
+## Not significant
+
+TableS1_EBN1<-TableS1_5plus[TableS1_5plus$EBN == 1,]
+kruskal.test(Gall_pct ~ Taxon, data=TableS1_EBN1)
+dim(TableS1_EBN1[!is.na(TableS1_EBN1$Galls),])
+## Significant
+
+## Evaluate taxa
+EBN1.Gall_pct.model <- glm(TableS1_EBN1$Gall_pct ~ Taxon, data = TableS1_EBN1, family = quasibinomial, weights=Plant_cnt)
+anova(EBN1.Gall_pct.model, test = "Chisq") # This acts as your ANOVA equivalent
+emm_Gall_pct.EBN1 <- emmeans(EBN1.Gall_pct.model, ~ Taxon)
+pairs(emm_Gall_pct.EBN1 , adjust ="tukey") 
+
+emm_Gall_pct.EBN1.cld<-cld(emm_Gall_pct.EBN1 , adjust="tukey", p.adjust = "tukey", Letters=letters, decreasing=TRUE, level=0.05)
+
+emm_Gall_pct.EBN1.cld
+
+
+
+TableS1_EBN2<-TableS1_5plus[TableS1_5plus$EBN == 2,]
+kruskal.test(Gall_pct ~ Taxon, data=TableS1_EBN2)
+dim(TableS1_EBN2[!is.na(TableS1_EBN2$Galls),])
+
+## Significant
+
+## Evaluate taxa
+EBN2.Gall_pct.model <- glm(TableS1_EBN2$Gall_pct ~ Taxon, data = TableS1_EBN2, family = quasibinomial, weights=Plant_cnt)
+anova(EBN2.Gall_pct.model, test = "Chisq") # This acts as your ANOVA equivalent
+emm_Gall_pct.EBN2 <- emmeans(EBN2.Gall_pct.model, ~ Taxon)
+pairs(emm_Gall_pct.EBN2 , adjust ="tukey") 
+
+emm_Gall_pct.EBN2.cld<-cld(emm_Gall_pct.EBN2 , adjust="tukey", p.adjust = "tukey", Letters=letters, decreasing=TRUE, level=0.05)
+emm_Gall_pct.EBN2.cld
 
 
 #####################################################
