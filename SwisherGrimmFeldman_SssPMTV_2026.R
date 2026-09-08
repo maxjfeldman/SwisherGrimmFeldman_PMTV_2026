@@ -300,6 +300,9 @@ TableS1_5plus<-TableS1[TableS1$Plant_cnt >= 5,]
 kruskal.test(Lesion_pct ~ EBN, data=TableS1_5plus[TableS1_5plus$EBN %in% c(1,2),])
 dim(TableS1_5plus[TableS1_5plus$EBN %in% c(1,2) & !is.na(TableS1_5plus$Lesion_pct),])
 ## Significant
+TableS1_EBN1<-TableS1_5plus[TableS1_5plus$EBN == 1,]
+TableS1_EBN2<-TableS1_5plus[TableS1_5plus$EBN == 2,]
+
 
 mean(TableS1_EBN2$Lesion_pct, na.rm=T)
 mean(TableS1_EBN1$Lesion_pct, na.rm=T)
@@ -619,8 +622,13 @@ png("AllTaxon_PMTV_2026-03-06.png", height = 7, width=9, units="in",res=300)
 print(q)
 dev.off()
 
+## Make figures with Lesion and Gall %
+LG_pct<-merge(pmtv1, TableS1[,c(1,10,11)], by="Accession")
+LG_pct$Gall_pct<-LG_pct$Gall_pct * 100
+LG_pct$Lesion_pct<-LG_pct$Lesion_pct * 100
 
-bertaultii<-pmtv1[pmtv1$Taxon == "Solanum berthaultii",]
+
+bertaultii<-LG_pct[LG_pct$Taxon == "Solanum berthaultii",]
 
 bertaultii$Accession<-reorder(bertaultii$Accession, bertaultii$PMTV_pct, FUN=median,  decreasing = TRUE)
 p<-ggplot(bertaultii, aes(x=Accession, y=PMTV_pct, size=Plant_cnt, color=Gall)) + geom_point() + theme_bw() + ylim(0, 100) + ggtitle("Solanum berthaultii")
@@ -634,7 +642,35 @@ png("Berthaultii_PMTV_2026-03-06.png", height = 7, width=9, units="in",res=300)
 print(q)
 dev.off()
 
-brevicaule<-pmtv1[pmtv1$Taxon == "Solanum brevicaule",]
+bertaultii$Accession<-reorder(bertaultii$Accession, bertaultii$PMTV_pct, FUN=median,  decreasing = TRUE)
+p<-ggplot(bertaultii, aes(x=Accession, y=PMTV_pct, size=Plant_cnt, color=Gall_pct)) + geom_point() + theme_bw() + ylim(0, 100) + ggtitle("Solanum berthaultii")
+q<-p + theme(text = element_text(size=15),axis.text.x = element_text(angle = 45, hjust = 1, size=15)) + ylab("Postive for PMTV (%)") + xlab("") + guides(size=guide_legend(title="Plants evaluated")) + labs(color="Gall %") + scale_color_gradient(low = "darkgreen", high = "lightgreen")
+
+pdf("Berthaultii_PMTV_Gall_2026-09-04.pdf", height=7, width=9)
+print(q)
+dev.off()
+
+png("Berthaultii_PMTV_Gall_2026-09-04.png", height = 7, width=9, units="in",res=300)
+print(q)
+dev.off()
+
+
+bertaultii$Accession<-reorder(bertaultii$Accession, bertaultii$PMTV_pct, FUN=median,  decreasing = TRUE)
+p<-ggplot(bertaultii, aes(x=Accession, y=PMTV_pct, size=Plant_cnt, color=Lesion_pct)) + geom_point() + theme_bw() + ylim(0, 100) + ggtitle("Solanum berthaultii")
+q<-p + theme(text = element_text(size=15),axis.text.x = element_text(angle = 45, hjust = 1, size=15)) + ylab("Postive for PMTV (%)") + xlab("") + guides(size=guide_legend(title="Plants evaluated")) + labs(color="Lesion %")
+
+pdf("Berthaultii_PMTV_Lesion_2026-09-04.pdf", height=7, width=9)
+print(q)
+dev.off()
+
+png("Berthaultii_PMTV_Lesion_2026-09-04.png", height = 7, width=9, units="in",res=300)
+print(q)
+dev.off()
+
+
+
+
+brevicaule<-LG_pct[LG_pct$Taxon == "Solanum brevicaule",]
 
 brevicaule$Accession<-reorder(brevicaule$Accession, brevicaule$PMTV_pct, FUN=median,  decreasing = TRUE)
 p<-ggplot(brevicaule, aes(x=Accession, y=PMTV_pct, size=Plant_cnt, color=Gall)) + geom_point() + theme_bw() + ylim(0, 100) + ggtitle("Solanum brevicaule")
@@ -648,8 +684,36 @@ png("Brevicaule_PMTV_2025-03-06.png", height = 7, width=9, units="in",res=300)
 print(q)
 dev.off()
 
+brevicaule<-LG_pct[LG_pct$Taxon == "Solanum brevicaule",]
 
-chacoense<-pmtv1[pmtv1$Taxon == "Solanum chacoense",]
+brevicaule$Accession<-reorder(brevicaule$Accession, brevicaule$PMTV_pct, FUN=median,  decreasing = TRUE)
+p<-ggplot(brevicaule, aes(x=Accession, y=PMTV_pct, size=Plant_cnt, color=Gall_pct)) + geom_point() + theme_bw() + ylim(0, 100) + ggtitle("Solanum brevicaule")
+q<-p + theme(text = element_text(size=15),axis.text.x = element_text(angle = 45, hjust = 1, vjust=0.5, size=15)) + ylab("Postive for PMTV (%)") + xlab("") + guides(size=guide_legend(title="Plants evaluated")) + labs(color="Gall %") + scale_color_gradient(low = "darkgreen", high = "lightgreen")
+
+pdf("Brevicaule_PMTV_Gall_2026-09-04.pdf", height=7, width=9)
+print(q)
+dev.off()
+
+png("Brevicaule_PMTV_Gall_2025-09-04.png", height = 7, width=9, units="in",res=300)
+print(q)
+dev.off()
+
+brevicaule$Accession<-reorder(brevicaule$Accession, brevicaule$PMTV_pct, FUN=median,  decreasing = TRUE)
+p<-ggplot(brevicaule, aes(x=Accession, y=PMTV_pct, size=Plant_cnt, color=Lesion_pct)) + geom_point() + theme_bw() + ylim(0, 100) + ggtitle("Solanum brevicaule")
+q<-p + theme(text = element_text(size=15),axis.text.x = element_text(angle = 45, hjust = 1, vjust=0.5, size=15)) + ylab("Postive for PMTV (%)") + xlab("") + guides(size=guide_legend(title="Plants evaluated")) + labs(color="Lesion %")
+
+pdf("Brevicaule_PMTV_Lesion_2026-09-04.pdf", height=7, width=9)
+print(q)
+dev.off()
+
+png("Brevicaule_PMTV_Lesion_2025-09-04.png", height = 7, width=9, units="in",res=300)
+print(q)
+dev.off()
+
+
+
+
+chacoense<-LG_pct[LG_pct$Taxon == "Solanum chacoense",]
 
 chacoense$Accession<-reorder(chacoense$Accession, chacoense$PMTV_pct, FUN=median,  decreasing = TRUE)
 p<-ggplot(chacoense, aes(x=Accession, y=PMTV_pct, size=Plant_cnt, color=Gall)) + geom_point() + theme_bw() + ylim(0, 100) + ggtitle("Solanum chacoense")
@@ -663,8 +727,33 @@ png("Chacoense_PMTV_2026-03-06.png", height = 7, width=9, units="in",res=300)
 print(q)
 dev.off()
 
+chacoense$Accession<-reorder(chacoense$Accession, chacoense$PMTV_pct, FUN=median,  decreasing = TRUE)
+p<-ggplot(chacoense, aes(x=Accession, y=PMTV_pct, size=Plant_cnt, color=Gall_pct)) + geom_point() + theme_bw() + ylim(0, 100) + ggtitle("Solanum chacoense")
+q<-p + theme(text = element_text(size=15),axis.text.x = element_text(angle = 45, hjust = 1, vjust=0.5, size=15)) + ylab("Postive for PMTV (%)") + xlab("") + guides(size=guide_legend(title="Plants evaluated")) + labs(color="Gall %") + scale_color_gradient(low = "darkgreen", high = "lightgreen")
 
-boliviense<-pmtv1[pmtv1$Taxon == "Solanum boliviense",]
+pdf("Chacoense_PMTV_Gall_2026-09-04.pdf", height=7, width=9)
+print(q)
+dev.off()
+
+png("Chacoense_PMTV_Gall_2026-09-04.png", height = 7, width=9, units="in",res=300)
+print(q)
+dev.off()
+
+chacoense$Accession<-reorder(chacoense$Accession, chacoense$PMTV_pct, FUN=median,  decreasing = TRUE)
+p<-ggplot(chacoense, aes(x=Accession, y=PMTV_pct, size=Plant_cnt, color=Lesion_pct)) + geom_point() + theme_bw() + ylim(0, 100) + ggtitle("Solanum chacoense")
+q<-p + theme(text = element_text(size=15),axis.text.x = element_text(angle = 45, hjust = 1, vjust=0.5, size=15)) + ylab("Postive for PMTV (%)") + xlab("") + guides(size=guide_legend(title="Plants evaluated")) + labs(color="Lesion %")
+
+pdf("Chacoense_PMTV_Lesion_2026-09-04.pdf", height=7, width=9)
+print(q)
+dev.off()
+
+png("Chacoense_PMTV_Lesion_2026-09-04.png", height = 7, width=9, units="in",res=300)
+print(q)
+dev.off()
+
+
+
+boliviense<-LG_pct[LG_pct$Taxon == "Solanum boliviense",]
 
 boliviense$Accession<-reorder(boliviense$Accession, boliviense$PMTV_pct, FUN=median,  decreasing = TRUE)
 p<-ggplot(boliviense, aes(x=Accession, y=PMTV_pct, size=Plant_cnt, color=Gall)) + geom_point() + theme_bw() + ylim(0, 100) + ggtitle("Solanum boliviense")
@@ -678,6 +767,33 @@ png("Boliviense_PMTV_2026-03-06.png", height = 7, width=9, units="in",res=300)
 print(q)
 dev.off()
 
+
+boliviense$Accession<-reorder(boliviense$Accession, boliviense$PMTV_pct, FUN=median,  decreasing = TRUE)
+p<-ggplot(boliviense, aes(x=Accession, y=PMTV_pct, size=Plant_cnt, color=Gall_pct)) + geom_point() + theme_bw() + ylim(0, 100) + ggtitle("Solanum boliviense")
+q<-p + theme(text = element_text(size=15),axis.text.x = element_text(angle = 45, hjust = 1, vjust=0.5, size=15)) + ylab("Postive for PMTV (%)") + xlab("") + guides(size=guide_legend(title="Plants evaluated")) + labs(color="Gall %") + scale_color_gradient(low = "darkgreen", high = "lightgreen")
+
+pdf("Boliviense_PMTV_Gall_2026-09-04.pdf", height=7, width=9)
+print(q)
+dev.off()
+
+png("Boliviense_PMTV_Gall_2026-09-04.png", height = 7, width=9, units="in",res=300)
+print(q)
+dev.off()
+
+
+boliviense$Accession<-reorder(boliviense$Accession, boliviense$PMTV_pct, FUN=median,  decreasing = TRUE)
+p<-ggplot(boliviense, aes(x=Accession, y=PMTV_pct, size=Plant_cnt, color=Lesion_pct)) + geom_point() + theme_bw() + ylim(0, 100) + ggtitle("Solanum boliviense")
+q<-p + theme(text = element_text(size=15),axis.text.x = element_text(angle = 45, hjust = 1, vjust=0.5, size=15)) + ylab("Postive for PMTV (%)") + xlab("") + guides(size=guide_legend(title="Plants evaluated")) + labs(color="Lesion %")
+
+pdf("Boliviense_PMTV_Lesion_2026-09-04.pdf", height=7, width=9)
+print(q)
+dev.off()
+
+png("Boliviense_PMTV_Lesion_2026-09-04.png", height = 7, width=9, units="in",res=300)
+print(q)
+dev.off()
+
+########################################
 
 
 pmtv2_acc_2<-pmtv2_acc[pmtv2_acc$Screen == 2,]
